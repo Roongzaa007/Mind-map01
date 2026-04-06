@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mind Map | กฎหมายอาญา ชีวิต-ร่างกาย-ลหุโทษ | 41216 มสธ.</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg: #07111f;
+  --bg2: #0c1c34;
+  --bg3: #0f2244;
+  --gold: #c9a85c;
+  --gold2: #e8d4a0;
+  --red: #dc2626;
+  --orange: #d97706;
+  --green: #16a34a;
+  --blue: #2563eb;
+  --purple: #7c3aed;
+  --teal: #0891b2;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --border: rgba(201,168,92,0.2);
+  --border2: rgba(255,255,255,0.06);
+}
+body {
+  font-family: 'Sarabun', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER ─── */
+.header {
+  background: linear-gradient(135deg, #040d1a 0%, #0c1e3c 100%);
+  border-bottom: 2px solid var(--gold);
+  padding: 14px 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.6);
+}
+.header-left { display:flex; flex-direction:column; }
+.header-left h1 { font-size:1.25rem; font-weight:700; color:var(--gold); letter-spacing:.4px; }
+.header-left p { font-size:0.75rem; color:var(--text2); margin-top:2px; }
+.header-right { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.badge-pill {
+  background:var(--gold); color:#000;
+  font-size:0.7rem; font-weight:700;
+  padding:3px 10px; border-radius:20px;
+}
+.btn-help {
+  background:rgba(201,168,92,0.1); border:1px solid var(--border);
+  color:var(--gold); font-size:0.75rem; font-family:'Sarabun',sans-serif;
+  padding:4px 12px; border-radius:8px; cursor:pointer;
+  transition:all .2s;
+}
+.btn-help:hover { background:rgba(201,168,92,0.2); }
+
+/* ─── INFO STRIP ─── */
+.info-strip {
+  background:rgba(201,168,92,0.05);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 22px;
+  font-size:0.77rem; color:var(--text2); line-height:1.5;
+}
+.info-strip strong { color:var(--gold); }
+
+/* ─── LEGEND ─── */
+.legend {
+  display:flex; gap:14px; padding:8px 22px;
+  background:rgba(0,0,0,0.25);
+  border-bottom:1px solid var(--border2);
+  flex-wrap:wrap;
+}
+.leg { display:flex; align-items:center; gap:5px; font-size:0.73rem; color:var(--text2); }
+.leg-dot { width:10px; height:10px; border-radius:3px; flex-shrink:0; }
+
+/* ─── TWO-PANEL GRID ─── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border2);
+}
+.panel {
+  background: var(--bg);
+  padding: 18px 18px 24px;
+}
+
+/* ─── PANEL HEADER ─── */
+.panel-hdr {
+  text-align:center; padding:11px 16px;
+  border-radius:10px; margin-bottom:18px;
+  font-size:1rem; font-weight:700;
+  border:2px solid; line-height:1.3;
+}
+.panel-hdr sub {
+  display:block; font-size:.7rem; font-weight:400; margin-top:3px; opacity:.8;
+}
+.ph-intent { background:rgba(220,38,38,.08); border-color:var(--red); color:#fca5a5; }
+.ph-neg    { background:rgba(22,163,74,.08);  border-color:var(--green); color:#86efac; }
+
+/* ─── CATEGORY ─── */
+.cat { margin-bottom:20px; }
+.cat-label {
+  display:inline-flex; align-items:center; gap:7px;
+  padding:7px 14px; border-radius:8px;
+  font-size:.9rem; font-weight:700; margin-bottom:10px;
+  border:1px solid;
+}
+.cl-kill   { background:rgba(220,38,38,.15);   border-color:var(--red);    color:#fca5a5; }
+.cl-aslt   { background:rgba(217,119,6,.15);   border-color:var(--orange); color:#fde68a; }
+.cl-neg    { background:rgba(22,163,74,.12);   border-color:var(--green);  color:#86efac; }
+.cl-melee  { background:rgba(124,58,237,.12);  border-color:var(--purple); color:#c4b5fd; }
+.cl-gun    { background:rgba(8,145,178,.12);   border-color:var(--teal);   color:#67e8f9; }
+.cl-wpn    { background:rgba(37,99,235,.12);   border-color:var(--blue);   color:#93c5fd; }
+
+/* ─── BRANCHES ─── */
+.branches {
+  border-left:2px solid rgba(201,168,92,.18);
+  margin-left:14px; padding-left:14px;
+  display:flex; flex-direction:column; gap:5px;
+}
+.branch {
+  display:flex; align-items:center; gap:7px;
+  padding:6px 9px; border-radius:8px;
+  background:rgba(255,255,255,.025);
+  border:1px solid var(--border2);
+  transition:all .2s; position:relative;
+}
+.branch::before {
+  content:''; position:absolute; left:-16px; top:50%;
+  width:13px; height:1px; background:rgba(201,168,92,.2);
+}
+.branch:hover {
+  background:rgba(201,168,92,.07);
+  border-color:rgba(201,168,92,.25);
+  transform:translateX(2px);
+}
+.b-flag {
+  display:inline-block; width:3px; border-radius:2px; align-self:stretch; flex-shrink:0;
+}
+.bf-kill  { background:var(--red); }
+.bf-aslt  { background:var(--orange); }
+.bf-neg   { background:var(--green); }
+.bf-melee { background:var(--purple); }
+.bf-gun   { background:var(--teal); }
+.bf-wpn   { background:var(--blue); }
+.bf-spec  { background:var(--gold); }
+
+.b-cond {
+  flex:1; font-size:.79rem; color:var(--text2); line-height:1.4;
+}
+.b-cond .hl-gold { color:var(--gold); font-weight:600; }
+.b-cond .hl-red  { color:#fca5a5; font-weight:600; }
+.b-arr { color:var(--gold); font-size:.85rem; flex-shrink:0; }
+.b-res { display:flex; align-items:center; gap:5px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end; }
+
+/* ─── มาตรา BADGES ─── */
+.mb {
+  display:inline-flex; align-items:center;
+  padding:3px 9px; border-radius:6px;
+  font-size:.75rem; font-weight:700;
+  cursor:pointer; transition:all .2s;
+  border:1px solid; white-space:nowrap;
+  user-select:none;
+}
+.mb:hover { transform:translateY(-2px); box-shadow:0 5px 14px rgba(0,0,0,.35); }
+.mb:active { transform:translateY(0); }
+.mb-r  { background:rgba(220,38,38,.15);  border-color:var(--red);    color:#fca5a5; }
+.mb-r:hover  { background:rgba(220,38,38,.28); }
+.mb-o  { background:rgba(217,119,6,.15);  border-color:var(--orange); color:#fde68a; }
+.mb-o:hover  { background:rgba(217,119,6,.28); }
+.mb-g  { background:rgba(22,163,74,.15);  border-color:var(--green);  color:#86efac; }
+.mb-g:hover  { background:rgba(22,163,74,.28); }
+.mb-b  { background:rgba(37,99,235,.15);  border-color:var(--blue);   color:#93c5fd; }
+.mb-b:hover  { background:rgba(37,99,235,.28); }
+.mb-p  { background:rgba(124,58,237,.15); border-color:var(--purple); color:#c4b5fd; }
+.mb-p:hover  { background:rgba(124,58,237,.28); }
+.mb-t  { background:rgba(8,145,178,.15);  border-color:var(--teal);   color:#67e8f9; }
+.mb-t:hover  { background:rgba(8,145,178,.28); }
+.mb-gy { background:rgba(100,116,139,.15);border-color:#64748b;       color:#94a3b8; }
+.mb-try {
+  font-size:.65rem; padding:2px 7px;
+  background:rgba(201,168,92,.1); border-color:var(--gold); color:var(--gold);
+}
+.no-off {
+  font-size:.72rem; color:#64748b; font-style:italic;
+  padding:2px 8px; border:1px dashed #334155; border-radius:6px; cursor:pointer;
+  transition:all .15s;
+}
+.no-off:hover { border-color:#64748b; color:#94a3b8; }
+
+/* ─── DIVIDER ─── */
+.div { height:1px; background:var(--border2); margin:14px 0; }
+
+/* ─── MODAL ─── */
+.overlay {
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.78);
+  backdrop-filter:blur(5px);
+  z-index:1000; display:flex;
+  align-items:center; justify-content:center; padding:16px;
+  opacity:0; pointer-events:none; transition:opacity .25s;
+}
+.overlay.on { opacity:1; pointer-events:all; }
+.modal {
+  background:linear-gradient(145deg,#0b1c38,#0f2447);
+  border:1.5px solid var(--gold);
+  border-radius:16px; max-width:640px; width:100%;
+  max-height:88vh; overflow-y:auto;
+  box-shadow:0 30px 70px rgba(0,0,0,.7);
+  transform:scale(.92) translateY(16px);
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1);
+}
+.overlay.on .modal { transform:scale(1) translateY(0); }
+
+.m-head {
+  padding:18px 22px 14px;
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+}
+.m-num  { font-size:2.4rem; font-weight:700; color:var(--gold); line-height:1; }
+.m-tit  { font-size:1.05rem; font-weight:700; margin-top:4px; }
+.m-tag  { font-size:.72rem; color:var(--text2); margin-top:2px; }
+.m-close {
+  background:none; border:1px solid var(--border);
+  color:var(--text2); width:30px; height:30px; border-radius:7px;
+  cursor:pointer; font-size:1rem; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  transition:all .2s;
+}
+.m-close:hover { background:rgba(255,255,255,.1); color:var(--text); }
+.m-body { padding:18px 22px; display:flex; flex-direction:column; gap:12px; }
+.m-sec-label {
+  font-size:.67rem; font-weight:700; letter-spacing:1.2px;
+  text-transform:uppercase; color:var(--gold); margin-bottom:4px;
+}
+.m-law {
+  background:rgba(201,168,92,.07); border-left:3px solid var(--gold);
+  padding:12px 15px; border-radius:0 8px 8px 0;
+  font-size:.86rem; line-height:1.75; white-space:pre-wrap;
+}
+.m-penalty {
+  background:rgba(220,38,38,.1); border:1px solid rgba(220,38,38,.3);
+  padding:9px 14px; border-radius:8px;
+  font-size:.86rem; color:#fca5a5; font-weight:600;
+}
+.m-els { display:flex; flex-direction:column; gap:5px; }
+.m-el { display:flex; gap:8px; font-size:.83rem; align-items:flex-start; }
+.m-el-n { color:var(--gold); font-weight:700; font-size:.72rem; flex-shrink:0; padding-top:2px; }
+.m-note {
+  background:rgba(8,145,178,.09); border:1px solid rgba(8,145,178,.25);
+  padding:10px 14px; border-radius:8px;
+  font-size:.82rem; color:#67e8f9; line-height:1.65; white-space:pre-wrap;
+}
+.m-ref {
+  font-size:.72rem; color:var(--text2);
+  border-top:1px solid var(--border2); padding-top:10px; text-align:center;
+}
+.ref-btn {
+  display:inline-flex; align-items:center; gap:4px;
+  background:rgba(201,168,92,.1); border:1px solid var(--border);
+  color:var(--gold); font-size:.72rem; font-family:'Sarabun',sans-serif;
+  padding:3px 10px; border-radius:6px; cursor:pointer; margin:3px;
+  transition:all .15s;
+}
+.ref-btn:hover { background:rgba(201,168,92,.2); }
+
+/* ─── FOOTER ─── */
+.footer {
+  text-align:center; padding:10px;
+  border-top:1px solid var(--border2);
+  font-size:.71rem; color:var(--text2);
+}
+
+/* ─── SCROLL ─── */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--bg2); }
+::-webkit-scrollbar-thumb { background:rgba(201,168,92,.3); border-radius:3px; }
+
+/* ─── ANIM ─── */
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+.cat { animation:fadeIn .4s ease both; }
+.cat:nth-child(2) { animation-delay:.05s; }
+.cat:nth-child(3) { animation-delay:.1s; }
+.cat:nth-child(4) { animation-delay:.15s; }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:700px){
+  .grid { grid-template-columns:1fr; }
+  .m-num { font-size:1.8rem; }
+  .header-left h1 { font-size:1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ HEADER ═══════ -->
+<div class="header">
+  <div class="header-left">
+    <h1>🏛️ Mind Map — กฎหมายอาญา ว่าด้วย ชีวิต ร่างกาย และลหุโทษ</h1>
+    <p>ชุดวิชา 41216 | มหาวิทยาลัยสุโขทัยธรรมาธิราช | คลิกที่มาตราสีเพื่อดูตัวบทกฎหมายฉบับเต็ม</p>
+  </div>
+  <div class="header-right">
+    <div class="badge-pill">ป.อ.</div>
+    <button class="btn-help" onclick="showHelp()">ℹ️ วิธีใช้</button>
+  </div>
+</div>
+
+<!-- ═══════ INFO STRIP ═══════ -->
+<div class="info-strip">
+  การปรับใช้ตัวบทตาม ป.อ. เรื่อง <strong>เจตนาฆ่า เจตนาทำร้าย ประมาท และชุลมุน</strong> ต้องพิจารณา<strong>ความสัมพันธ์ระหว่างการกระทำและผล</strong>
+  — ผลที่เกิดสัมพันธ์กับการกระทำแล้วเป็นความผิดมาตราใด และในโจทย์ตุ๊กตา อย่าลืมวินิจฉัย <strong>ลหุโทษอาวุธ (ม.371 / 376 / 379)</strong> เป็นอีกกระทงหนึ่งเสมอ
+</div>
+
+<!-- ═══════ LEGEND ═══════ -->
+<div class="legend">
+  <div class="leg"><div class="leg-dot" style="background:var(--red)"></div> ฆ่า / สาหัส (ร้ายแรง)</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--orange)"></div> ทำร้าย (เจตนา)</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--green)"></div> ประมาท</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--purple)"></div> ชุลมุนต่อสู้</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--teal)"></div> อาวุธปืน (ลหุโทษ)</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--blue)"></div> อาวุธทั่วไป / ลหุโทษ</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--gold)"></div> พยายาม / เหตุฉกรรจ์</div>
+</div>
+
+<!-- ═══════ MAIN GRID ═══════ -->
+<div class="grid">
+
+  <!-- ═══ LEFT PANEL: เจตนา ═══ -->
+  <div class="panel">
+    <div class="panel-hdr ph-intent">
+      ⚔️ กระทำโดย <span style="font-size:1.15em">เจตนา</span>
+      <sub>รู้สำนึกในการที่กระทำ และประสงค์ต่อผล / เล็งเห็นผล (ม.59)</sub>
+    </div>
+
+    <!-- ── ฆ่า ── -->
+    <div class="cat">
+      <div class="cat-label cl-kill">🗡️ เจตนา <strong>ฆ่า</strong></div>
+      <div class="branches">
+
+        <div class="branch">
+          <div class="b-flag bf-kill"></div>
+          <div class="b-cond">ถึงแก่ความตาย</div>
+          <div class="b-arr">→</div>
+          <div class="b-res">
+            <span class="mb mb-r" onclick="showLaw(288)">ม.288</span>
+          </div>
+        </div>
+
+        <div class="branch">
+          <div class="b-flag bf-kill"></div>
+          <div class="b-cond">ได้รับอันตรายสาหัส / อันตรายแก่กาย-จิต / ไม่ได้รับอันตราย</div>
+          <div class="b-arr">→</div>
+          <div class="b-res">
+            <span class="mb mb-r" onclick="showLaw(288)">ม.288</span>
+            <span class="mb mb-try" onclick="showLaw(80)">+พยายาม ม.80</span>
+          </div>
+        </div>
+
+        <div class="branch" style="background:rgba(220,38,38,.06);border-color:rgba(220,38,38,.2)">
+          <div class="b-flag bf-spec"></div>
+          <div class="b-cond">+ <span class="hl-gold">เหตุฉกรรจ์</span> <span class="mb mb-r" style="font-size:.65rem;padding:1px 6px;cursor:pointer" onclick="showLaw(289)">ม.289</span> ถึงแก่ความตาย</div>
+          <div class="b-arr">→</div>
+          <div class="b-res">
+            <span class="mb mb-r" onclick="showLaw(289)">ม.289</span>
+          </div>
+        </div>
+
+        <div class="branch" style="background:rgba(220,38,38,.06);border-color:rgba(220,38,38,.2)">
+          <div class="b-flag bf-spec"></div>
+          <div class="b-cond">+ <span class="hl-gold">เหตุฉกรรจ์</span> <span class="mb mb-r" style="font-size:.65rem;padding:1px 6px;cursor:pointer" onclick="showLaw(289)">ม.289</span> + ไม่ถึงตาย</div>
+          <div class="b-arr">→</div>
+          <div class="b-res">
+            <span class="mb mb-r" onclick="showLaw(289)">ม.289</span>
+            <span class="mb mb-try" onclick="showLaw(80)">+พยายาม ม.80</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="div"></div>
+
+    <!-- ── ทำร้าย ── -->
+    <div class="cat">
+      <div class="cat-label cl-aslt">👊 เจตนา <strong>ทำร้าย</strong> <span style="font-size:.75rem;opacity:.8">(ไม่ประสงค์ฆ่า)</span></div>
+      <div class="branches">
+
+        <div class="branch">
+          <div class="b-flag bf-aslt"></div>
+          <div class="b-cond"><span class="hl-red">ถึงแก่ความตาย</span></div>
+          <div class="b-arr">→</div>
+          <div class="b-res">
+            <span class="mb mb-o" onclick="showLaw(290)">ม.290</span>
+          </div>
+        </div>
+
+        <div class="branch" style="background:rgba(217,119,6,.06);border-color:rgba(217,119,6,.2)">
+          <div class="b-flag bf-spec"></div>
+          <div class="b-cond"><span class="hl-red">ถึงแก่ความตาย</span> + <span class="hl-gold">เหตุฉกรรจ์ ม.289</span></div>
+          <div class="b-arr">→</div>
+          <div class="b-res">
+            <span class="mb mb-o" onclick="showLaw(290)">ม.290 วรรคสอง</span>
+          </div>
+        </div>
+
+        <div class="branch">
+          <div class="b-flag bf-aslt"></div>
+          <div class="b-cond">ได้รับ<strong>อันตรายสาหัส</strong> (ผลฉกรรจ์)</div>
+          <div class="b-arr">→</div>
+          <div class="b-res">
+            <span class="mb mb-o" onclick="showLaw(297)">ม.297</span>
+          </div>
+        </div>
+
+        <div class="branch" style="background:rgba(217,119,6,.06);border-color:rgba(217,119,6,.2)">
+          <div class="b-flag bf-spec"></div>
+          <div class="b-cond"><strong>อันตรายสาหัส</strong> + <span class="hl-gold">เหตุฉกรรจ์ ม.289</span></div>
+          <div class="b-arr">→</div>
+          <div class="b-res">
+            <span class="mb mb-o" onclick="showLaw(298)">ม.298</span>
+          </div>
+        </div>
+
+        <div class="branch">
+          <div class="b-flag bf-aslt"></div>
+          <div class="b-cond">ได้รับอันตรายแก่<strong>กายหรือจิตใจ</strong></div>
+          <div class="b-arr">→</div>
+          <div class="b-res">
+            <span class="mb mb-o" onclick="showLaw(295)">ม.295</span>
+          </div>
+        </div>
+
+        <div class="branch" style="background:rgba(217,119,6,.06);border-color:rgba(217,119,6,.2)">
+          <div class="b-flag bf-spec"></div>
+          <div class="b-cond">อันตรายแก่กาย-จิต + <span class="hl-gold">เหตุฉกรรจ์ ม.289</span></div>
+          <div class="b-arr">→</div>
+          <div class="b-res">
+            <span class="mb mb-o" onclick="showLaw(296)">ม.296</span>
+          </div>
+        </div>
+
+        <div class="branch">
+          <div class="b-flag bf-aslt"></div>
+          <div class="b-cond">ไม่ได้รับอันตรายแก่กายหรือจิตใจ</div>
+          <div class="b-arr">→</div>
+          <div class="b-res">
+            <span class="mb mb-b" onclick="showLaw(391)">ม.391</span>
+          </div>
+        </div>
+
+        <div class="branch" style="background:rgba(37,99,235,.05);border-color:rgba(37,99,235,.18)">
+          <div class="b-flag bf-spec"></div>
+          <div class="b-cond">ไม่ได้รับอันตราย + <span class="hl-gold">เหตุฉกรรจ์ ม.289</span></div>
+          <div class="b-arr">→</div>
+          <div class="b-res">
+            <span class="mb mb-b" onclick="showLaw(391)">ม.391</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- end LEFT panel -->
+
+  <!-- ═══ RIGHT PANEL: ประมาท + ชุลมุน + อาวุธ ═══ -->
+  <div class="panel">
+    <div class="panel-hdr ph-neg">
+      ⚠️ กระทำโดย <span style="font-size:1.15em">ประมาท</span>
+      <sub>ปราศจากความระมัดระวัง ซึ่งบุคคลในภาวะเช่นนั้นจะต้องมี (ม.59 วรรคสี่)</sub>
+    </div>
+
+    <!-- ── ประมาท ── -->
+    <div class="cat">
+      <div class="cat-label cl-neg">⚠️ <strong>ประมาท</strong></div>
+      <div class="branches">
+
+        <div class="branch">
+          <div class="b-flag bf-neg"></div>
+          <div class="b-cond"><span class="hl-red">ถึงแก่ความตาย</span></div>
+          <div class="b-arr">→</div>
+          <div class="b-res"><span class="mb mb-g" onclick="showLaw(291)">ม.291</span></div>
+        </div>
+
+        <div class="branch">
+          <div class="b-flag bf-neg"></div>
+          <div class="b-cond">ได้รับ<strong>อันตรายสาหัส</strong></div>
+          <div class="b-arr">→</div>
+          <div class="b-res"><span class="mb mb-g" onclick="showLaw(300)">ม.300</span></div>
+        </div>
+
+        <div class="branch">
+          <div class="b-flag bf-neg"></div>
+          <div class="b-cond">ได้รับอันตรายแก่กายหรือจิตใจ</div>
+          <div class="b-arr">→</div>
+          <div class="b-res"><span class="mb mb-g" onclick="showLaw(390)">ม.390</span></div>
+        </div>
+
+        <div class="branch">
+          <div class="b-flag" style="background:#334155"></div>
+          <div class="b-cond">ไม่ได้รับอันตรายแก่กายหรือจิตใจ</div>
+          <div class="b-arr" style="color:#64748b">→</div>
+          <div class="b-res"><span class="no-off" onclick="showLaw(2)">ไม่มีความผิด (ม.2)</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="div"></div>
+
+    <!-- ── ชุลมุน ── -->
+    <div class="cat">
+      <div class="cat-label cl-melee">⚡ <strong>ชุลมุนต่อสู้</strong> <span style="font-size:.75rem;opacity:.8">(3 คนขึ้นไป)</span></div>
+      <div class="branches">
+
+        <div class="branch">
+          <div class="b-flag bf-melee"></div>
+          <div class="b-cond">บุคคลหนึ่ง<span class="hl-red">ถึงแก่ความตาย</span>ในการชุลมุน</div>
+          <div class="b-arr">→</div>
+          <div class="b-res"><span class="mb mb-p" onclick="showLaw(294)">ม.294</span></div>
+        </div>
+
+        <div class="branch">
+          <div class="b-flag bf-melee"></div>
+          <div class="b-cond">บุคคลหนึ่งได้รับ<strong>อันตรายสาหัส</strong>ในการชุลมุน</div>
+          <div class="b-arr">→</div>
+          <div class="b-res"><span class="mb mb-p" onclick="showLaw(299)">ม.299</span></div>
+        </div>
+
+        <div class="branch">
+          <div class="b-flag" style="background:#334155"></div>
+          <div class="b-cond">ได้รับอันตรายแก่กายหรือจิตใจ</div>
+          <div class="b-arr" style="color:#64748b">→</div>
+          <div class="b-res"><span class="no-off" onclick="showLaw(2)">ไม่มีความผิด (ม.2)</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="div"></div>
+
+    <!-- ── อาวุธปืน ── -->
+    <div class="cat">
+      <div class="cat-label cl-gun">🔫 <strong>อาวุธปืน</strong> <span style="font-size:.72rem;opacity:.7">(ลหุโทษ)</span></div>
+      <div class="branches">
+
+        <div class="branch">
+          <div class="b-flag bf-gun"></div>
+          <div class="b-cond">พาอาวุธไปในเมือง / หมู่บ้าน / ทางสาธารณะ โดยเปิดเผยหรือไม่มีเหตุสมควร</div>
+          <div class="b-arr">→</div>
+          <div class="b-res"><span class="mb mb-t" onclick="showLaw(371)">ม.371</span></div>
+        </div>
+
+        <div class="branch">
+          <div class="b-flag bf-gun"></div>
+          <div class="b-cond">ยิงปืนโดยใช้ดินระเบิดโดยไม่มีเหตุสมควร ในเมือง / หมู่บ้าน...</div>
+          <div class="b-arr">→</div>
+          <div class="b-res"><span class="mb mb-t" onclick="showLaw(376)">ม.376</span></div>
+        </div>
+
+        <div class="branch">
+          <div class="b-flag bf-gun"></div>
+          <div class="b-cond">ชักหรือแสดงอาวุธในการวิวาทต่อสู้</div>
+          <div class="b-arr">→</div>
+          <div class="b-res"><span class="mb mb-t" onclick="showLaw(379)">ม.379</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="div"></div>
+
+    <!-- ── อาวุธ (ทั่วไป) ── -->
+    <div class="cat">
+      <div class="cat-label cl-wpn">🗡️ <strong>อาวุธ</strong> ทั่วไป <span style="font-size:.72rem;opacity:.7">(ลหุโทษ)</span></div>
+      <div class="branches">
+
+        <div class="branch">
+          <div class="b-flag bf-wpn"></div>
+          <div class="b-cond">พาอาวุธไปในเมือง / หมู่บ้าน / ทางสาธารณะ โดยเปิดเผยหรือไม่มีเหตุสมควร</div>
+          <div class="b-arr">→</div>
+          <div class="b-res"><span class="mb mb-b" onclick="showLaw(371)">ม.371</span></div>
+        </div>
+
+        <div class="branch">
+          <div class="b-flag bf-wpn"></div>
+          <div class="b-cond">ชักหรือแสดงอาวุธในการวิวาทต่อสู้</div>
+          <div class="b-arr">→</div>
+          <div class="b-res"><span class="mb mb-b" onclick="showLaw(379)">ม.379</span></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end RIGHT panel -->
+</div><!-- end grid -->
+
+<div class="footer">
+  จัดทำโดย <strong style="color:var(--gold)">ผศ.ดร.ปัณณวิช ทัพภวิมล</strong> | อาจารย์ประจำสาขาวิชานิติศาสตร์ มหาวิทยาลัยสุโขทัยธรรมาธิราช | ชุดวิชา 41216 กฎหมายอาญา
+</div>
+
+<!-- ═══════ MODAL ═══════ -->
+<div class="overlay" id="ov" onclick="ovClick(event)">
+  <div class="modal" id="mod">
+    <div class="m-head">
+      <div>
+        <div class="m-num" id="mNum"></div>
+        <div class="m-tit" id="mTit"></div>
+        <div class="m-tag" id="mTag"></div>
+      </div>
+      <button class="m-close" onclick="closeMod()">✕</button>
+    </div>
+    <div class="m-body" id="mBody"></div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   LAW DATABASE
+══════════════════════════════════════ */
+const DB = {
+  2: {
+    num:'ม.2', tit:'ไม่มีความผิดหากไม่มีกฎหมาย', tag:'บทบัญญัติทั่วไป — Nullum Crimen Sine Lege',
+    law:`บุคคลจักต้องรับโทษในทางอาญาต่อเมื่อได้กระทำการอันกฎหมายที่ใช้อยู่ในขณะกระทำนั้นบัญญัติเป็นความผิดและกำหนดโทษไว้ และโทษที่จะลงแก่ผู้กระทำความผิดนั้น ต้องเป็นโทษที่บัญญัติไว้ในกฎหมาย
+
+หลักการ: "ไม่มีความผิด ไม่มีโทษ หากไม่มีกฎหมายบัญญัติ"`,
+    els:['การกระทำต้องมีกฎหมายบัญญัติไว้เป็นความผิด','กฎหมายต้องกำหนดโทษไว้','ใช้กฎหมายที่ใช้อยู่ขณะกระทำ'],
+    pen:'ไม่มีความผิดทางอาญา',
+    note:`ใช้อ้างเมื่อ:\n• ประมาทโดยไม่ก่อให้เกิดอันตรายแก่กายหรือจิตใจ → ม.390 ไม่ครอบ → ไม่มีความผิด\n• ชุลมุนแล้วไม่มีใครบาดเจ็บสาหัสหรือตาย → ม.294/299 ไม่ครอบ → ไม่มีความผิด`,
+    refs:[]
+  },
+  80: {
+    num:'ม.80', tit:'พยายามกระทำความผิด', tag:'บทบัญญัติทั่วไป',
+    law:`ผู้ใดลงมือกระทำความผิดแต่กระทำไปไม่ตลอด หรือกระทำไปตลอดแล้วแต่การกระทำนั้นไม่บรรลุผล ผู้นั้นพยายามกระทำความผิด
+
+ต้องระวางโทษสองในสามส่วนของโทษที่กฎหมายกำหนดไว้สำหรับความผิดนั้น`,
+    els:['ลงมือกระทำความผิดแล้ว (ขั้นลงมือ)','กระทำไม่ตลอด หรือกระทำตลอดแต่ผลไม่เกิด'],
+    pen:'โทษ ⅔ ของความผิดสำเร็จ',
+    note:`เจตนาฆ่า + เหยื่อไม่ตาย → ม.288 + พยายาม (ม.80) → โทษ ⅔ ของ ม.288\n⚠️ ห้ามใช้ ม.295 หรือ ม.391 แทน เพราะเจตนาฆ่า ≠ เจตนาทำร้าย`,
+    refs:[288,289]
+  },
+  288: {
+    num:'ม.288', tit:'ฆ่าผู้อื่นโดยเจตนา', tag:'ความผิดต่อชีวิต',
+    law:`ผู้ใดฆ่าผู้อื่น ต้องระวางโทษประหารชีวิต จำคุกตลอดชีวิต หรือจำคุกตั้งแต่สิบห้าปีถึงยี่สิบปี`,
+    els:['ผู้ใด (ผู้กระทำ)','กระทำโดยเจตนา (ม.59 — ประสงค์ต่อผล หรือ เล็งเห็นผล)','ฆ่า = กระทำให้ผู้อื่นถึงแก่ความตาย','ผู้อื่น = บุคคลที่มีชีวิต'],
+    pen:'ประหารชีวิต / จำคุกตลอดชีวิต / จำคุก 15–20 ปี',
+    note:`ฐานหลักของการฆ่า — ถ้ามีเหตุฉกรรจ์ตาม ม.289 → ใช้ ม.289 แทน\nถ้าเหยื่อไม่ตาย → ม.288 + พยายาม ม.80 (โทษ ⅔)\n\n📌 ต้องวินิจฉัย ม.371 หรือ ม.376 เพิ่มเติมหากมีอาวุธเข้ามาเกี่ยวข้อง`,
+    refs:[289,80]
+  },
+  289: {
+    num:'ม.289', tit:'ฆ่าโดยมีเหตุฉกรรจ์ 8 ประการ', tag:'ความผิดต่อชีวิต (เหตุฉกรรจ์)',
+    law:`ผู้ใดฆ่า
+(๑) บุพการีของตน
+(๒) เจ้าพนักงาน ซึ่งกระทำการตามหน้าที่ หรือเพราะเหตุที่จะกระทำหรือได้กระทำการตามหน้าที่
+(๓) ผู้ซึ่งช่วยเหลือเจ้าพนักงานดังกล่าวในขณะนั้น
+(๔) โดยไตร่ตรองไว้ก่อน
+(๕) โดยทรมาน หรือโดยกระทำทารุณโหดร้าย
+(๖) เพื่อตระเตรียมการหรืออำนวยความสะดวกในการที่จะกระทำความผิดอื่น หรือเพื่อจะเอาผลประโยชน์จากการที่จะกระทำความผิดอื่น
+(๗) เพื่อปกปิดความผิดอื่นของตน หรือของผู้อื่น หรือเพื่อหลีกเลี่ยงให้พ้นอาญาในความผิดที่ตนหรือผู้อื่นได้กระทำไว้
+(๘) โดยกระทำอุกฉกรรจ์
+ต้องระวางโทษประหารชีวิต`,
+    els:['ฆ่าผู้อื่น (ม.288 เป็นฐาน)','มีเหตุฉกรรจ์อย่างน้อย 1 ข้อ จาก 8 ประการ','กรณีเหตุ (1)-(3): ผู้กระทำต้องรู้ถึงสถานะพิเศษของผู้ตาย (ม.62)'],
+    pen:'ประหารชีวิต (โทษเดียว)',
+    note:`⚠️ ม.289 ยังใช้เป็นเหตุฉกรรจ์สำหรับ:\n• ม.290 วรรคสอง (ทำร้าย+ตาย+เหตุฉกรรจ์)\n• ม.296 (ทำร้าย-กาย/จิต+เหตุฉกรรจ์)\n• ม.298 (ทำร้ายสาหัส+เหตุฉกรรจ์)\n\n📌 "ไตร่ตรองไว้ก่อน" = มีการวางแผนก่อนลงมือ แม้เวลาไม่นาน`,
+    refs:[290,296,298]
+  },
+  290: {
+    num:'ม.290', tit:'ทำร้ายผู้อื่นโดยไม่มีเจตนาฆ่า แต่ถึงแก่ความตาย', tag:'ความผิดต่อชีวิต',
+    law:`ผู้ใดมิได้มีเจตนาฆ่า แต่ทำร้ายผู้อื่นจนเป็นเหตุให้ผู้นั้นถึงแก่ความตาย ต้องระวางโทษจำคุกตั้งแต่สามปีถึงสิบห้าปี
+
+วรรคสอง: ถ้าความผิดนั้นมีลักษณะประการหนึ่งประการใดดังที่บัญญัติไว้ในมาตรา ๒๘๙ ต้องระวางโทษจำคุกตั้งแต่ห้าปีถึงยี่สิบปี`,
+    els:['ทำร้ายผู้อื่น (มีเจตนาทำร้าย ม.59)','ไม่มีเจตนาฆ่า','เป็นเหตุให้ผู้นั้นถึงแก่ความตาย','มีความสัมพันธ์ระหว่างการกระทำและผล'],
+    pen:'จำคุก 3–15 ปี (วรรค 1)\nจำคุก 5–20 ปี (วรรค 2 กรณีมีเหตุฉกรรจ์)',
+    note:`ต้องพิสูจน์ว่า "ไม่มีเจตนาฆ่า"\nศาลดูพฤติการณ์: อาวุธที่ใช้, ตำแหน่งที่ทำร้าย, ความรุนแรง\n\n📌 ถ้าพิสูจน์ไม่ได้ว่าไม่ประสงค์ฆ่า → ใช้ ม.288`,
+    refs:[289,288]
+  },
+  291: {
+    num:'ม.291', tit:'ประมาทเป็นเหตุให้ถึงแก่ความตาย', tag:'ความผิดต่อชีวิต (ประมาท)',
+    law:`ผู้ใดกระทำโดยประมาท และการกระทำนั้นเป็นเหตุให้ผู้อื่นถึงแก่ความตาย ต้องระวางโทษจำคุกไม่เกินสิบปี และปรับไม่เกินสองแสนบาท`,
+    els:['กระทำโดยประมาท (ม.59 วรรคสี่)','การกระทำนั้นเป็นเหตุให้ผู้อื่นถึงแก่ความตาย','มีความสัมพันธ์ระหว่างการกระทำและผล (ทฤษฎีเงื่อนไข)'],
+    pen:'จำคุกไม่เกิน 10 ปี และปรับไม่เกิน 200,000 บาท',
+    note:`ตัวอย่างคลาสสิก:\n• ขับรถเร็วเกินกำหนดชนคนเสียชีวิต\n• แพทย์รักษาโดยประมาทจนคนไข้เสียชีวิต\n• ก่อสร้างไม่ปลอดภัยทำให้คนงานตาย\n\nประมาท ≠ เจตนา → ไม่สามารถพยายามประมาทได้`,
+    refs:[300,390]
+  },
+  294: {
+    num:'ม.294', tit:'ชุลมุนต่อสู้เป็นเหตุให้ผู้อื่นถึงแก่ความตาย', tag:'ความผิดในการชุลมุน',
+    law:`ผู้ใดเข้าร่วมในการชุลมุนต่อสู้ระหว่างบุคคลตั้งแต่สามคนขึ้นไป และบุคคลหนึ่งบุคคลใดถึงแก่ความตายในการชุลมุนต่อสู้นั้น ต้องระวางโทษจำคุกไม่เกินสองปี หรือปรับไม่เกินสี่หมื่นบาท หรือทั้งจำทั้งปรับ
+
+เว้นแต่จะพิสูจน์ได้ว่าตนมิได้เป็นผู้ทำให้ผู้นั้นถึงแก่ความตาย`,
+    els:['เข้าร่วมในการชุลมุนต่อสู้','บุคคลตั้งแต่ 3 คนขึ้นไป','บุคคลหนึ่งถึงแก่ความตายในการชุลมุนนั้น','ไม่จำต้องพิสูจน์ว่าใครเป็นคนฆ่า'],
+    pen:'จำคุกไม่เกิน 2 ปี หรือปรับไม่เกิน 40,000 บาท หรือทั้งจำทั้งปรับ',
+    note:`⚠️ ข้อยกเว้น: ถ้าพิสูจน์ได้ว่าตนไม่ได้ทำให้ตาย → พ้นความผิด ม.294\n📌 ถ้าพิสูจน์ได้ว่าใครทำให้ตาย → ผู้นั้นรับผิดตาม ม.288/290 แล้วแต่กรณี\n\nชุลมุนต้องสู้กันจริง ≥ 3 คน ไม่ใช่แค่ยืนดู`,
+    refs:[299,288,290]
+  },
+  295: {
+    num:'ม.295', tit:'ทำร้ายร่างกาย (อันตรายแก่กายหรือจิตใจ)', tag:'ความผิดต่อร่างกาย',
+    law:`ผู้ใดทำร้ายผู้อื่นจนเป็นเหตุให้เกิดอันตรายแก่กายหรือจิตใจของผู้อื่นนั้น ผู้นั้นกระทำความผิดฐานทำร้ายร่างกาย ต้องระวางโทษจำคุกไม่เกินสองปี หรือปรับไม่เกินสี่หมื่นบาท หรือทั้งจำทั้งปรับ`,
+    els:['ทำร้ายผู้อื่น (ใช้กำลัง + เจตนา)','เกิดอันตรายแก่กาย หรือ จิตใจ','(ไม่ถึงขั้น "อันตรายสาหัส" ตาม ม.297)'],
+    pen:'จำคุกไม่เกิน 2 ปี หรือปรับไม่เกิน 40,000 บาท หรือทั้งจำทั้งปรับ',
+    note:`อันตรายแก่กาย เช่น รอยฟกช้ำ บาดแผล กระดูกหัก (ไม่ถึงสาหัส)\nอันตรายแก่จิตใจ เช่น ทำให้ป่วยทางจิต ตกใจกลัวอย่างรุนแรง\n\n📊 ลำดับโทษ:\nม.391 < ม.295 < ม.297 < ม.290 < ม.288`,
+    refs:[296,297,391]
+  },
+  296: {
+    num:'ม.296', tit:'ทำร้ายร่างกายโดยมีเหตุฉกรรจ์', tag:'ความผิดต่อร่างกาย (เหตุฉกรรจ์)',
+    law:`ถ้าความผิดตามมาตรา ๒๙๕ ได้กระทำโดยมีลักษณะที่ระบุไว้ในมาตรา ๒๘๙ ต้องระวางโทษจำคุกไม่เกินสามปี หรือปรับไม่เกินหกหมื่นบาท หรือทั้งจำทั้งปรับ`,
+    els:['ความผิดตาม ม.295 (ทำร้ายร่างกาย)','กระทำโดยมีเหตุฉกรรจ์ตาม ม.289 อย่างน้อย 1 ข้อ'],
+    pen:'จำคุกไม่เกิน 3 ปี หรือปรับไม่เกิน 60,000 บาท หรือทั้งจำทั้งปรับ',
+    note:`เหตุฉกรรจ์ตาม ม.289 ใช้เพิ่มโทษ ม.295 ด้วย\nแต่ผลที่เกิดยังคงเป็น "อันตรายแก่กายหรือจิตใจ" ไม่ถึงสาหัส`,
+    refs:[295,289]
+  },
+  297: {
+    num:'ม.297', tit:'ทำร้ายร่างกายจนได้รับอันตรายสาหัส', tag:'ความผิดต่อร่างกาย (สาหัส)',
+    law:`ผู้ใดกระทำความผิดฐานทำร้ายร่างกาย ถ้าการกระทำนั้นเป็นเหตุให้ผู้ถูกกระทำรับอันตรายสาหัส ต้องระวางโทษจำคุกตั้งแต่หกเดือนถึงสิบปี
+
+"อันตรายสาหัส" ได้แก่
+(๑) ตาบอด หูหนวก ลิ้นขาด หรือเสียฆานประสาท
+(๒) เสียอวัยวะสืบพันธุ์หรือความสามารถสืบพันธุ์
+(๓) เสียแขน ขา มือ เท้า นิ้ว หรืออวัยวะอื่นใด
+(๔) หน้าเสียโฉมอย่างติดตัว
+(๕) แท้งลูก
+(๖) จิตพิการอย่างติดตัว
+(๗) ทุพพลภาพหรือป่วยเจ็บเรื้อรัง ซึ่งอาจถึงตลอดชีวิต
+(๘) ทุพพลภาพหรือป่วยเจ็บด้วยอาการทุกขเวทนาเกิน ๒๐ วัน หรือจนประกอบกรณียกิจตามปกติไม่ได้เกิน ๒๐ วัน`,
+    els:['กระทำความผิดฐานทำร้ายร่างกาย (ม.295)','ผลที่เกิด = "อันตรายสาหัส" (1 ใน 8 ประเภท)','ความสัมพันธ์ระหว่างการกระทำและผล'],
+    pen:'จำคุก 6 เดือน – 10 ปี',
+    note:`📌 กฎ 20 วัน (ข้อ 8):\nป่วยเจ็บทุกขเวทนา > 20 วัน หรือทำงานไม่ได้ > 20 วัน = สาหัส\nน้อยกว่า 20 วัน = ม.295\n\n⚠️ อันตรายสาหัส 8 ประการ ต้องจำให้ได้ เป็นจุดแบ่ง ม.295 / ม.297`,
+    refs:[298,295]
+  },
+  298: {
+    num:'ม.298', tit:'ทำร้ายร่างกายสาหัส + เหตุฉกรรจ์', tag:'ความผิดต่อร่างกาย (สาหัส + เหตุฉกรรจ์)',
+    law:`ถ้าความผิดตามมาตรา ๒๙๗ ได้กระทำโดยมีลักษณะที่ระบุไว้ในมาตรา ๒๘๙ ต้องระวางโทษจำคุกตั้งแต่สองปีถึงสิบห้าปี`,
+    els:['ความผิดตาม ม.297 (ทำร้ายจนสาหัส)','กระทำโดยมีเหตุฉกรรจ์ตาม ม.289 อย่างน้อย 1 ข้อ'],
+    pen:'จำคุก 2–15 ปี',
+    note:`โทษสูงกว่า ม.297 เพราะมีเหตุฉกรรจ์\nตัวอย่าง: ไตร่ตรองไว้ก่อนแล้วทำร้ายสาหัส, ทำร้ายบุพการีสาหัส`,
+    refs:[297,289]
+  },
+  299: {
+    num:'ม.299', tit:'ชุลมุนต่อสู้เป็นเหตุให้ได้รับอันตรายสาหัส', tag:'ความผิดในการชุลมุน',
+    law:`ผู้ใดเข้าร่วมในการชุลมุนต่อสู้ระหว่างบุคคลตั้งแต่สามคนขึ้นไป และบุคคลหนึ่งบุคคลใดได้รับอันตรายสาหัสในการชุลมุนนั้น ต้องระวางโทษจำคุกไม่เกินหนึ่งปี หรือปรับไม่เกินสองหมื่นบาท หรือทั้งจำทั้งปรับ
+
+เว้นแต่จะพิสูจน์ได้ว่าตนมิได้เป็นผู้ทำให้ผู้นั้นได้รับอันตรายสาหัส`,
+    els:['เข้าร่วมในการชุลมุนต่อสู้ ≥ 3 คน','บุคคลหนึ่งได้รับอันตรายสาหัส (ตาม ม.297)'],
+    pen:'จำคุกไม่เกิน 1 ปี หรือปรับไม่เกิน 20,000 บาท หรือทั้งจำทั้งปรับ',
+    note:`โทษน้อยกว่า ม.294 เพราะผลเบากว่า\n⚠️ ข้อยกเว้น: พิสูจน์ว่าตนไม่ได้ทำให้สาหัส → พ้นความผิด`,
+    refs:[294,297]
+  },
+  300: {
+    num:'ม.300', tit:'ประมาทเป็นเหตุให้ได้รับอันตรายสาหัส', tag:'ความผิดต่อร่างกาย (ประมาท)',
+    law:`ผู้ใดกระทำโดยประมาท และการกระทำนั้นเป็นเหตุให้ผู้อื่นรับอันตรายสาหัส ต้องระวางโทษจำคุกไม่เกินสามปี หรือปรับไม่เกินหกหมื่นบาท หรือทั้งจำทั้งปรับ`,
+    els:['กระทำโดยประมาท (ม.59 วรรคสี่)','เป็นผลให้ผู้อื่นรับอันตรายสาหัส (ม.297 8 ประเภท)'],
+    pen:'จำคุกไม่เกิน 3 ปี หรือปรับไม่เกิน 60,000 บาท หรือทั้งจำทั้งปรับ',
+    note:`ประมาทแต่ผลหนักถึงขั้นสาหัส\nตัวอย่าง: ขับรถประมาทชนคนบาดเจ็บสาหัส\n\nประมาท + บาดเจ็บธรรมดา → ม.390\nประมาท + บาดเจ็บสาหัส → ม.300\nประมาท + เสียชีวิต → ม.291`,
+    refs:[291,390,297]
+  },
+  371: {
+    num:'ม.371', tit:'พาอาวุธไปในที่สาธารณะโดยไม่มีเหตุสมควร', tag:'ลหุโทษ — อาวุธ',
+    law:`ผู้ใดพาอาวุธไปในเมือง หมู่บ้าน หรือทางสาธารณะโดยเปิดเผยหรือโดยไม่มีเหตุสมควร หรือพาไปในชุมชนสาธารณะ ต้องระวางโทษปรับไม่เกินหนึ่งพันบาท`,
+    els:['พาอาวุธ (ปืน มีด ไม้ หรืออาวุธอื่นใด)','ไปในเมือง / หมู่บ้าน / ทางสาธารณะ หรือที่ชุมชน','โดยเปิดเผย หรือโดยไม่มีเหตุสมควร'],
+    pen:'ปรับไม่เกิน 1,000 บาท',
+    note:`📌 ลหุโทษ — โทษเบา แต่สำคัญมากในโจทย์ตุ๊กตา!\nเมื่อผู้กระทำพาอาวุธไปก่อนเหตุ ต้องวินิจฉัย ม.371 แยกต่างหากจากความผิดหลัก\n\nอาวุธปืน → ดูเพิ่มเติม ม.376 (ยิงปืน), ม.379 (ชักอาวุธ)`,
+    refs:[376,379]
+  },
+  376: {
+    num:'ม.376', tit:'ยิงปืนในที่สาธารณะโดยไม่มีเหตุสมควร', tag:'ลหุโทษ — อาวุธปืน',
+    law:`ผู้ใดยิงปืนโดยใช้ดินระเบิด หรือยิงหน้าไม้ หรือกระทำด้วยประการอื่นให้เกิดเสียงหรือแสงสว่างโดยใช้ดินระเบิด ในเมือง หมู่บ้าน หรือที่ชุมชนสาธารณะ โดยไม่มีเหตุสมควร ต้องระวางโทษจำคุกไม่เกินสิบวัน หรือปรับไม่เกินห้าพันบาท หรือทั้งจำทั้งปรับ`,
+    els:['ยิงปืน / ยิงหน้าไม้ / ทำให้เกิดเสียง-แสงโดยใช้ดินระเบิด','ในเมือง / หมู่บ้าน / ที่ชุมชนสาธารณะ','โดยไม่มีเหตุสมควร'],
+    pen:'จำคุกไม่เกิน 10 วัน หรือปรับไม่เกิน 5,000 บาท หรือทั้งจำทั้งปรับ',
+    note:`📌 แม้จะยิงไม่ถูกใคร ก็ผิด ม.376\nต้องวินิจฉัยร่วมกับ ม.288/291 ฯลฯ ในโจทย์ที่มีการยิงปืน\n\nถ้ายิงถูกคน → ผิด ม.288/291 เพิ่มอีกกระทง`,
+    refs:[371,379,288]
+  },
+  379: {
+    num:'ม.379', tit:'ชักหรือแสดงอาวุธในการวิวาทต่อสู้', tag:'ลหุโทษ — อาวุธ',
+    law:`ผู้ใดชักหรือแสดงอาวุธในการวิวาทต่อสู้ ต้องระวางโทษจำคุกไม่เกินสิบวัน หรือปรับไม่เกินห้าพันบาท หรือทั้งจำทั้งปรับ`,
+    els:['ชักหรือแสดงอาวุธ (ดึงออกมาให้เห็น)','ในการวิวาทต่อสู้ (ขณะทะเลาะหรือต่อสู้)'],
+    pen:'จำคุกไม่เกิน 10 วัน หรือปรับไม่เกิน 5,000 บาท หรือทั้งจำทั้งปรับ',
+    note:`"ชักหรือแสดง" = ดึงออกมาให้เห็น ไม่จำต้องใช้จริง\nถ้าใช้อาวุธทำร้ายจนบาดเจ็บ/ตาย → ผิด ม.295/288 อีกกระทง\n\n📌 ต้องอยู่ในสถานการณ์ "วิวาทต่อสู้" จึงจะผิด ม.379`,
+    refs:[371,376]
+  },
+  390: {
+    num:'ม.390', tit:'ประมาทเป็นเหตุให้ได้รับอันตรายแก่กายหรือจิตใจ', tag:'ลหุโทษ — ประมาท',
+    law:`ผู้ใดกระทำโดยประมาท และการกระทำนั้นเป็นเหตุให้ผู้อื่นรับอันตรายแก่กายหรือจิตใจ ต้องระวางโทษจำคุกไม่เกินหนึ่งเดือน หรือปรับไม่เกินหนึ่งหมื่นบาท หรือทั้งจำทั้งปรับ`,
+    els:['กระทำโดยประมาท','เป็นผลให้ผู้อื่นรับอันตรายแก่กายหรือจิตใจ (ไม่ถึงสาหัส)'],
+    pen:'จำคุกไม่เกิน 1 เดือน หรือปรับไม่เกิน 10,000 บาท หรือทั้งจำทั้งปรับ',
+    note:`เบาที่สุดในกลุ่มประมาท\nประมาท + บาดเจ็บธรรมดา → ม.390\nประมาท + บาดเจ็บสาหัส → ม.300\nประมาท + เสียชีวิต → ม.291`,
+    refs:[300,291]
+  },
+  391: {
+    num:'ม.391', tit:'ใช้กำลังทำร้ายโดยไม่ก่อให้เกิดอันตราย', tag:'ลหุโทษ — ทำร้ายร่างกาย',
+    law:`ผู้ใดใช้กำลังทำร้ายผู้อื่นโดยไม่ถึงกับเป็นเหตุให้เกิดอันตรายแก่กายหรือจิตใจ ต้องระวางโทษจำคุกไม่เกินหนึ่งเดือน หรือปรับไม่เกินหนึ่งหมื่นบาท หรือทั้งจำทั้งปรับ`,
+    els:['ใช้กำลังทำร้ายผู้อื่น (กระทำโดยเจตนา)','ไม่ถึงกับเป็นเหตุให้เกิดอันตรายแก่กายหรือจิตใจ'],
+    pen:'จำคุกไม่เกิน 1 เดือน หรือปรับไม่เกิน 10,000 บาท หรือทั้งจำทั้งปรับ',
+    note:`📊 ลำดับเจตนาทำร้าย:\n• ม.391 = ทำร้าย แต่ไม่มีผลบาดเจ็บ\n• ม.295 = ทำร้าย มีผลบาดเจ็บ (ไม่ถึงสาหัส)\n• ม.297 = ทำร้าย มีผลสาหัส\n• ม.290 = ทำร้าย ผลเป็นความตาย\n\n⚠️ เจตนาฆ่าแต่เหยื่อไม่ตาย → ม.288+ม.80 (ไม่ใช่ ม.391)`,
+    refs:[295,297,290]
+  }
+};
+
+/* ══ RENDER MODAL ══ */
+function showLaw(num) {
+  const d = DB[num];
+  if (!d) return;
+  document.getElementById('mNum').textContent = d.num;
+  document.getElementById('mTit').textContent = d.tit;
+  document.getElementById('mTag').textContent = d.tag;
+
+  let h = '';
+  h += `<div><div class="m-sec-label">📜 บทบัญญัติกฎหมาย</div><div class="m-law">${d.law}</div></div>`;
+  h += `<div><div class="m-sec-label">⚖️ อัตราโทษ</div><div class="m-penalty">${d.pen}</div></div>`;
+  if (d.els?.length) {
+    h += `<div><div class="m-sec-label">🔑 องค์ประกอบความผิด</div><div class="m-els">`;
+    d.els.forEach((e,i) => h += `<div class="m-el"><span class="m-el-n">${i+1}.</span><span>${e}</span></div>`);
+    h += `</div></div>`;
+  }
+  if (d.note) h += `<div><div class="m-sec-label">💡 เคล็ดลับสอบ / หมายเหตุ</div><div class="m-note">${d.note}</div></div>`;
+  if (d.refs?.length) {
+    h += `<div><div class="m-sec-label">🔗 มาตราที่เกี่ยวข้อง</div><div style="display:flex;flex-wrap:wrap;gap:6px">`;
+    d.refs.forEach(r => { const rd = DB[r]; if(rd) h += `<button class="ref-btn" onclick="showLaw(${r})">${rd.num}</button>`; });
+    h += `</div></div>`;
+  }
+  h += `<div class="m-ref">คลิก Escape หรือนอก popup เพื่อปิด | ชุดวิชา 41216 กฎหมายอาญา มสธ.</div>`;
+
+  document.getElementById('mBody').innerHTML = h;
+  document.getElementById('ov').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMod() {
+  document.getElementById('ov').classList.remove('on');
+  document.body.style.overflow = '';
+}
+function ovClick(e) { if(e.target===document.getElementById('ov')) closeMod(); }
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeMod(); });
+
+function showHelp() {
+  showLaw('help');
+}
+
+/* Add help entry */
+DB.help = {
+  num:'ℹ️ วิธีใช้งาน', tit:'แผนผังกฎหมายอาญา Interactive', tag:'คู่มือการใช้งาน',
+  law:`แผนผังนี้แสดงการปรับใช้ตัวบท ป.อ. ว่าด้วยชีวิต ร่างกาย และลหุโทษ
+โดยแบ่งตามประเภทของการกระทำ (เจตนา / ประมาท / ชุลมุน / อาวุธ)
+และผลที่เกิดขึ้น (ตาย / สาหัส / บาดเจ็บ / ไม่บาดเจ็บ)`,
+  els:[
+    'คลิกที่ "ม.XXX" (badge สี) เพื่อดูตัวบท โทษ และองค์ประกอบความผิด',
+    'คลิก "ไม่มีความผิด (ม.2)" เพื่อดูหลักกฎหมาย',
+    'คลิก "+พยายาม ม.80" เพื่อดูเรื่องพยายามกระทำผิด',
+    'ใน popup คลิก "มาตราที่เกี่ยวข้อง" เพื่อกระโดดไปมาตราอื่น',
+    'กด Escape หรือคลิกนอก popup เพื่อปิด'
+  ],
+  pen:'ไม่มี',
+  note:`ซ้ายมือ = เจตนา (ฆ่า / ทำร้าย)\nขวามือ = ประมาท / ชุลมุน / อาวุธปืน / อาวุธทั่วไป\n\nแถบสีทองในแต่ละ row = มีเหตุฉกรรจ์ (ม.289) เพิ่มโทษ\n\nจัดทำโดย จิราเมธ โปติ๊บ 6840030651 อ้างอิงเนื้อหาจาก ผศ.ดร.ปัณณวิช ทัพภวิมล\nชุดวิชา 41216 กฎหมายอาญา มสธ.`,
+  refs:[]
+};
+</script>
+</body>
+</html>
